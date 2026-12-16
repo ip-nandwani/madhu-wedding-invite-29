@@ -25,8 +25,8 @@
   --color-sage: var(--sage);
   --color-lavender: var(--lavender);
   --color-blush-light: var(--blush-light);
-  --font-heading: var(--font-cormorant);
-  --font-body: var(--font-poppins);
+  --font-heading: var(--font-cormorant-400);
+  --font-body: var(--font-poppins-400);
   --font-script: var(--font-great-vibes);
   --font-hindi: var(--font-tiro);
 }
