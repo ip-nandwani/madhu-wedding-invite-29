@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { startAmbientAudio } from "@/lib/ambientAudio";
+import { prepareAmbientAudio, resumeAmbientAudioIfWanted, startAmbientAudio } from "@/lib/ambientAudio";
 import Image from "next/image";
 import monogramImage from "@/app/Elegant Maroon Hindi-English Monogram with Lotus Accents.png";
 import coupleCaricature from "@/app/Gemini_Generated_Image_g9hfymg9hfymg9hf.png";
@@ -29,14 +29,19 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef<number | null>(null);
 
+  useEffect(() => {
+    void prepareAmbientAudio();
+  }, []);
+
   const handleSealTap = useCallback(() => {
     if (isOpened) return;
-    void startAmbientAudio();
+    startAmbientAudio();
     setIsOpened(true);
   }, [isOpened]);
 
   const handleSkip = useCallback(() => {
     if (!isOpened) return;
+    resumeAmbientAudioIfWanted();
     setIsDismissing(true);
     setTimeout(onComplete, 600);
   }, [isOpened, onComplete]);
