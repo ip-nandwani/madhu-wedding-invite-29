@@ -96,8 +96,8 @@ export default function HeroSection() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: "100vh",
-        padding: "5rem 1.5rem 4rem",
+        minHeight: "100dvh",
+        padding: "clamp(20px, 3svh, 40px) 1.25rem max(76px, env(safe-area-inset-bottom))",
         overflow: "hidden",
       }}
     >
@@ -111,7 +111,7 @@ export default function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          style={{ marginBottom: 36 }}
+          style={{ marginBottom: "clamp(18px, 3.2svh, 36px)" }}
         >
           <p
             style={{
@@ -195,7 +195,7 @@ export default function HeroSection() {
 
           <p
             style={{
-              marginTop: 24,
+              marginTop: "clamp(16px, 2.8svh, 24px)",
               fontSize: "clamp(0.78rem, 2.4vw, 0.92rem)",
               color: "var(--brown)",
               lineHeight: 1.85,

@@ -50,16 +50,13 @@ export default function RSVPSectionSimple() {
               alignItems: "center",
               justifyContent: "center",
               overflow: "hidden",
-              WebkitMaskImage: "radial-gradient(ellipse 70% 80% at center, #000 68%, transparent 100%)",
-              maskImage: "radial-gradient(ellipse 70% 80% at center, #000 68%, transparent 100%)",
-              mixBlendMode: "multiply",
             }}
           >
             <Image
               src={coupleCaricature}
               alt="Illustrated portrait of Madhu and Surendra turning back together"
-              width={1024}
-              height={1536}
+              width={896}
+              height={1200}
               priority
               style={{
                 width: "100%",
