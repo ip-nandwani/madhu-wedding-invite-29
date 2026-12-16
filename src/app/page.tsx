@@ -97,13 +97,11 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [canScrollMore, setCanScrollMore] = useState(true);
   const scrollContainerRef = useRef<HTMLElement | null>(null);
-  const touchClampActiveRef = useRef(false);
 
   const handleNavigate = useCallback((href: string) => {
     const el = scrollContainerRef.current;
     const target = document.querySelector<HTMLElement>(href);
     if (!el || !target) return;
-    touchClampActiveRef.current = false;
     const wrapper = target.closest<HTMLElement>(".screen-section") ?? target;
     el.scrollTo({ top: wrapper.offsetTop, behavior: "smooth" });
   }, []);
@@ -123,7 +121,6 @@ export default function Home() {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    let touchAnchorIndex = 0;
     let wheelAcc = 0;
     let lastWheelAt = 0;
     let lastStepAt = 0;
@@ -132,41 +129,27 @@ export default function Home() {
     const getSections = () =>
       Array.from(el.querySelectorAll<HTMLElement>(":scope > .screen-section"));
 
-    const getCurrentIndex = () => {
-      const viewHeight = el.clientHeight || 1;
-      return Math.floor(el.scrollTop / viewHeight);
+    const scrollStep = (dir: number) => {
+      const positions = getSections().flatMap((section) => {
+        const start = section.offsetTop;
+        const end = Math.max(start, start + section.offsetHeight - el.clientHeight);
+        return [start, end];
+      });
+      const currentTop = el.scrollTop;
+      const boundary = dir > 0
+        ? positions.find((top) => top > currentTop + 1) ?? el.scrollHeight - el.clientHeight
+        : positions.slice().reverse().find((top) => top < currentTop - 1);
+      if (boundary === undefined || Math.abs(boundary - currentTop) <= 1) return;
+
+      const nextTop = dir > 0
+        ? Math.min(boundary, currentTop + el.clientHeight)
+        : Math.max(boundary, currentTop - el.clientHeight);
+      el.scrollTo({ top: nextTop, behavior: "smooth" });
     };
 
     const updateScrollCue = () => {
       const remaining = el.scrollHeight - el.scrollTop - el.clientHeight;
       setCanScrollMore(remaining > 4);
-    };
-
-    const handleScroll = () => {
-      if (touchClampActiveRef.current) {
-        const viewHeight = el.clientHeight || 1;
-        const maxIndex = Math.max(0, getSections().length - 1);
-        const minTop = Math.max(0, touchAnchorIndex - 1) * viewHeight;
-        const maxTop = Math.min(maxIndex, touchAnchorIndex + 1) * viewHeight;
-
-        if (el.scrollTop > maxTop + 1) {
-          el.scrollTop = maxTop;
-        } else if (el.scrollTop < minTop - 1) {
-          el.scrollTop = minTop;
-        }
-      }
-
-      updateScrollCue();
-    };
-
-    const handleTouchStart = (event: TouchEvent) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest('[data-rsvp-modal="true"]')) {
-        touchClampActiveRef.current = false;
-        return;
-      }
-      touchAnchorIndex = getCurrentIndex();
-      touchClampActiveRef.current = true;
     };
 
     const handleWheel = (event: WheelEvent) => {
@@ -175,8 +158,6 @@ export default function Home() {
       if (Math.abs(event.deltaY) < 1) return;
 
       event.preventDefault();
-      touchClampActiveRef.current = false;
-
       const now = performance.now();
       const absDelta = Math.abs(event.deltaY);
       const sinceLastWheel = now - lastWheelAt;
@@ -204,13 +185,8 @@ export default function Home() {
       if (Math.abs(wheelAcc) >= 24) {
         const dir = wheelAcc > 0 ? 1 : -1;
         wheelAcc = 0;
-        const sections = getSections();
-        const currentIndex = getCurrentIndex();
-        const nextIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + dir));
-        if (nextIndex !== currentIndex) {
-          lastStepAt = now;
-          el.scrollTo({ top: sections[nextIndex].offsetTop, behavior: "smooth" });
-        }
+        lastStepAt = now;
+        scrollStep(dir);
       }
     };
 
@@ -226,26 +202,24 @@ export default function Home() {
       }
       if (dir === 0) return;
 
-      event.preventDefault();
-      touchClampActiveRef.current = false;
-      const sections = getSections();
-      const currentIndex = getCurrentIndex();
-      const nextIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + dir));
-      if (nextIndex !== currentIndex) {
-        el.scrollTo({ top: sections[nextIndex].offsetTop, behavior: "smooth" });
+      const modal = el.querySelector('[data-rsvp-modal="true"]');
+      if (modal) {
+        if (!modal.contains(document.activeElement)) event.preventDefault();
+        return;
       }
+
+      event.preventDefault();
+      scrollStep(dir);
     };
 
     updateScrollCue();
-    el.addEventListener("scroll", handleScroll, { passive: true });
-    el.addEventListener("touchstart", handleTouchStart, { passive: true });
+    el.addEventListener("scroll", updateScrollCue, { passive: true });
     el.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("resize", updateScrollCue);
 
     return () => {
-      el.removeEventListener("scroll", handleScroll);
-      el.removeEventListener("touchstart", handleTouchStart);
+      el.removeEventListener("scroll", updateScrollCue);
       el.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", updateScrollCue);

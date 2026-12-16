@@ -72,6 +72,7 @@ export default function RSVPSectionSimple() {
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ delay: 0.35, duration: 0.7 }}
           style={{
             marginTop: "clamp(12px, 2svh, 22px)",
@@ -112,6 +113,7 @@ export default function RSVPSectionSimple() {
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ delay: 0.55, duration: 0.7 }}
           style={{
             marginTop: 20,
