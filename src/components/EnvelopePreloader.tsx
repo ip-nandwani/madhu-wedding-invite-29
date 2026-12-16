@@ -367,7 +367,7 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
                     textTransform: "uppercase",
                   }}
                 >
-                  28 &amp; 29 December 2026
+                  29 December 2026
                 </span>
               </motion.div>
             </div>
@@ -429,7 +429,7 @@ export default function EnvelopePreloader({ onComplete }: EnvelopePreloaderProps
                       letterSpacing: 2.5,
                       textTransform: "uppercase",
                     }}
-                    aria-label="Tap to open the wedding invitation"
+                    aria-label="Tap to open the reception invitation"
                   >
                     <span>Tap to open</span>
                     <motion.span

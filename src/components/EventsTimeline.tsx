@@ -2,102 +2,10 @@
 
 import { motion } from "framer-motion";
 
-const DiyaIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <ellipse cx="20" cy="28" rx="10" ry="5" />
-    <path d="M14 28c0-6 3-10 6-10s6 4 6 10" />
-    <path d="M20 18v-4" />
-    <path d="M18 10c1-3 3-3 4 0" />
-    <path d="M17 8c1.5-4 4.5-4 6 0" />
-  </svg>
-);
-
-const HennaIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 36v-14" />
-    <path d="M20 22c-3-2-7-1-8 3" />
-    <path d="M20 22c3-2 7-1 8 3" />
-    <path d="M20 28c-2-1.5-5-1-6 2" />
-    <path d="M20 28c2-1.5 5-1 6 2" />
-    <path d="M16 8a4 4 0 0 1 8 0" />
-    <path d="M16 8v5c0 2 1.5 4 4 4s4-2 4-4V8" />
-    <circle cx="20" cy="10" r="1" fill="#C5A55A" />
-    <path d="M18 14h4" />
-  </svg>
-);
-
-const FlameIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 6c-2 6-8 10-8 18a8 8 0 0 0 16 0c0-8-6-12-8-18z" />
-    <path d="M20 14c-1 3-4 5-4 10a4 4 0 0 0 8 0c0-5-3-7-4-10z" />
-    <line x1="20" y1="34" x2="20" y2="38" />
-    <ellipse cx="20" cy="38" rx="6" ry="1.5" />
-  </svg>
-);
-
-const MandapIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M8 34V16" />
-    <path d="M32 34V16" />
-    <path d="M8 16c4-6 8-8 12-8s8 2 12 8" />
-    <path d="M12 16v18" />
-    <path d="M28 16v18" />
-    <line x1="8" y1="34" x2="32" y2="34" />
-    <ellipse cx="20" cy="10" rx="3" ry="2" />
-    <path d="M20 8V5" />
-    <path d="M18 5h4" />
-    <path d="M16 22c0 0 2 4 4 4s4-4 4-4" />
-  </svg>
-);
-
-const SparkleIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 4v6" />
-    <path d="M20 30v6" />
-    <path d="M4 20h6" />
-    <path d="M30 20h6" />
-    <path d="M9 9l4 4" />
-    <path d="M27 27l4 4" />
-    <path d="M9 31l4-4" />
-    <path d="M27 9l4 4" />
-    <circle cx="20" cy="20" r="6" />
-    <circle cx="20" cy="20" r="2" fill="#C5A55A" />
-  </svg>
-);
-
-const JourneyIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M6 34c4-4 8-14 14-14s10 10 14 14" strokeDasharray="4 3" />
-    <circle cx="8" cy="32" r="2" />
-    <circle cx="32" cy="32" r="2" />
-    <path d="M18 16l2-4 2 4" />
-    <path d="M20 12V8" />
-  </svg>
-);
-
 const MapPinMini = () => (
   <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M7 1C4.5 1 2.5 3 2.5 5.5C2.5 9 7 13 7 13s4.5-4 4.5-7.5C11.5 3 9.5 1 7 1z" />
     <circle cx="7" cy="5.5" r="1.5" />
-  </svg>
-);
-
-const HaldiIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <ellipse cx="20" cy="28" rx="12" ry="5" />
-    <path d="M8 28c2 7 22 7 24 0" />
-    <ellipse cx="20" cy="27" rx="9" ry="3" fill="#E8D5A3" fillOpacity="0.35" />
-    <circle cx="17" cy="25" r="1" fill="#C5A55A" />
-    <circle cx="21" cy="24" r="1" fill="#C5A55A" />
-    <circle cx="24" cy="26" r="1" fill="#C5A55A" />
-  </svg>
-);
-
-const RingIcon = () => (
-  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="20" cy="23" r="9" />
-    <path d="M15 14l5-8 5 8-5 4z" fill="#E8D5A3" fillOpacity="0.28" />
-    <path d="M15 14h10M20 6v8" />
   </svg>
 );
 
@@ -114,6 +22,7 @@ type EventData = {
   name: string;
   description: string;
   venue: string;
+  directionsUrl?: string;
   icon: React.ReactNode;
 };
 
@@ -122,56 +31,20 @@ type DayData = {
   date: string;
   city?: string;
   events: EventData[];
-  isRestDay?: boolean;
-  restMessage?: string;
 };
 
 const DAYS: DayData[] = [
-  {
-    label: "",
-    date: "Monday, 28th December 2026",
-    city: "Bhandari Farms & Resort",
-    events: [
-      {
-        time: "12:00 PM onwards",
-        name: "Blossoms Before Forever - Haldi",
-        description: "A splash of yellow, a shower of flowers and a beautiful beginning filled with love and laughter",
-        venue: "Utsav Hall, Bhandari Farms & Resort",
-        icon: <DiyaIcon />,
-      },
-      {
-        time: "4:00 PM onwards",
-        name: "Shubh Satsang",
-        description: "An afternoon of devotion, divine blessings and prayers for a beautiful journey ahead",
-        venue: "Utsav Hall, Bhandari Farms & Resort",
-        icon: <FlameIcon />,
-      },
-      {
-        time: "8:30 PM onwards",
-        name: "Geet & Groove - Ring Ceremony",
-        description: "An evening filled with music, dance, laughter and unforgettable memories",
-        venue: "Amrit Bindu Lawn, Bhandari Farms & Resort",
-        icon: <RingIcon />,
-      },
-    ],
-  },
   {
     label: "",
     date: "Tuesday, 29th December 2026",
     city: "Bhandari Farms & Resort",
     events: [
       {
-        time: "2:00 PM",
-        name: "Mangal Phere - Wedding Ceremony",
-        description: "With sacred traditions and divine blessings, two souls unite for a lifetime of love",
-        venue: "Bhandari Farms & Resort",
-        icon: <MandapIcon />,
-      },
-      {
         time: "8:30 PM onwards",
         name: "Sneh Milan - The Grand Reception",
         description: "An evening of love, laughter and togetherness, celebrating the beautiful beginning of forever",
         venue: "The Grand Onex, Bhandari Farms & Resort",
+        directionsUrl: "https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6",
         icon: <ReceptionIcon />,
       },
     ],
@@ -272,6 +145,40 @@ function EventCard({ event }: { event: EventData }) {
         </span>
         <span>{event.venue}</span>
       </div>
+
+      {event.directionsUrl && (
+        <div style={{ marginTop: 12 }}>
+          <motion.a
+            href={event.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              padding: "5px 14px",
+              borderRadius: 999,
+              border: "1px solid rgba(197, 165, 90, 0.35)",
+              background: "rgba(197, 165, 90, 0.06)",
+              color: "var(--rose)",
+              textDecoration: "none",
+              fontFamily: "var(--font-poppins), sans-serif",
+              fontSize: "0.7rem",
+              fontWeight: 500,
+              letterSpacing: 1.4,
+              textTransform: "uppercase",
+              transition: "background 0.2s ease, border-color 0.2s ease",
+            }}
+          >
+            <span>Get Directions</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </motion.a>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -280,7 +187,7 @@ function DayHeader({ day }: { day: DayData }) {
   return (
     <motion.div
       variants={cardVariants}
-      style={{ textAlign: "center", marginBottom: 40 }}
+      style={{ textAlign: "center", marginBottom: 28 }}
     >
       <span
         style={{
@@ -328,49 +235,25 @@ function DayHeader({ day }: { day: DayData }) {
   );
 }
 
-function RestDayCard({ message }: { message: string }) {
-  return (
-    <motion.div
-      variants={cardVariants}
-      style={{
-        background: "rgba(253, 248, 244, 0.5)",
-        backdropFilter: "blur(8px)",
-        border: "1px solid rgba(197, 165, 90, 0.1)",
-        borderRadius: 20,
-        padding: "2.5rem 2rem",
-        maxWidth: 440,
-        width: "100%",
-        margin: "0 auto",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ opacity: 0.35, display: "flex", justifyContent: "center", marginBottom: 16 }}>
-        <JourneyIcon />
-      </div>
-      <p
-        style={{
-          fontFamily: "var(--font-great-vibes), cursive",
-          fontSize: "1.25rem",
-          color: "rgba(60, 47, 47, 0.5)",
-          lineHeight: 1.6,
-        }}
-      >
-        {message}
-      </p>
-    </motion.div>
-  );
-}
-
 export default function EventsTimeline() {
   return (
-    <section style={{ padding: "6rem 1.5rem 5rem", overflow: "hidden" }}>
+    <section
+      style={{
+        minHeight: "100svh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "clamp(48px, 8svh, 80px) 1.5rem max(84px, env(safe-area-inset-bottom))",
+        overflow: "hidden",
+      }}
+    >
       {/* Section heading */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7 }}
-        style={{ textAlign: "center", marginBottom: 60 }}
+        style={{ textAlign: "center", marginBottom: 40 }}
       >
         <h2
           className="gold-gradient"
@@ -381,13 +264,13 @@ export default function EventsTimeline() {
             marginBottom: 16,
           }}
         >
-          The Celebrations
+          The Celebration
         </h2>
         <div className="section-divider" />
       </motion.div>
 
       {/* Days */}
-      <div style={{ maxWidth: 520, margin: "0 auto" }}>
+      <div style={{ maxWidth: 520, width: "100%", margin: "0 auto" }}>
         {DAYS.map((day, dayIndex) => (
           <motion.div
             key={dayIndex}
@@ -401,30 +284,11 @@ export default function EventsTimeline() {
           >
             <DayHeader day={day} />
 
-            {day.isRestDay && day.restMessage ? (
-              <RestDayCard message={day.restMessage} />
-            ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-                {day.events.map((event, eventIndex) => (
-                  <EventCard key={eventIndex} event={event} />
-                ))}
-              </div>
-            )}
-
-            {/* Decorative connector between days */}
-            {dayIndex < DAYS.length - 1 && (
-              <div style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: 48,
-              }}>
-                <div style={{
-                  width: 1,
-                  height: 40,
-                  background: "linear-gradient(180deg, rgba(197, 165, 90, 0.3), transparent)",
-                }} />
-              </div>
-            )}
+            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+              {day.events.map((event, eventIndex) => (
+                <EventCard key={eventIndex} event={event} />
+              ))}
+            </div>
           </motion.div>
         ))}
       </div>

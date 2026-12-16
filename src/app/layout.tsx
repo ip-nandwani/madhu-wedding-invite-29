@@ -52,13 +52,13 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Madhu & Surendra — Wedding Invitation | December 2026",
+  title: "Madhu & Surendra — Reception Invitation | December 2026",
   description:
-    "You're cordially invited to celebrate the wedding of Madhu Nandwani & Surendra Hotwani. 28–29 December 2026 | Bhandari Farms & Resort",
+    "You're cordially invited to celebrate the wedding reception of Madhu Nandwani & Surendra Hotwani. 29 December 2026 | Bhandari Farms & Resort",
   openGraph: {
-    title: "Madhu & Surendra — Wedding Invitation",
+    title: "Madhu & Surendra — Reception Invitation",
     description:
-      "Join us in celebrating the union of Madhu & Surendra. 28–29 December 2026 | Bhandari Farms & Resort",
+      "Join us in celebrating the wedding reception of Madhu & Surendra. 29 December 2026 | Bhandari Farms & Resort",
     type: "website",
   },
 };

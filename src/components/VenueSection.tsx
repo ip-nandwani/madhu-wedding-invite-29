@@ -51,13 +51,14 @@ export default function VenueSection() {
 
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+        gridTemplateColumns: "minmax(min(100%, 320px), 420px)",
+        justifyContent: "center",
         gap: 24,
         width: "100%",
         maxWidth: 720,
         marginBottom: 32,
       }}>
-        {/* Utsav Hall */}
+        {/* The Grand Onex */}
         <motion.div
           custom={0}
           variants={fadeUp}
@@ -82,7 +83,7 @@ export default function VenueSection() {
             fontWeight: 600,
             color: "var(--brown)",
           }}>
-            Utsav Hall
+            The Grand Onex
           </h3>
           <p style={{
             fontFamily: "var(--font-poppins), sans-serif",
@@ -101,10 +102,10 @@ export default function VenueSection() {
             color: "var(--rose)",
             fontWeight: 500,
           }}>
-            28th December 2026
+            29th December 2026
           </span>
           <a
-            href="https://www.google.com/maps/search/Utsav+Hall+Bhandari+Farms+and+Resort"
+            href="https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -129,56 +130,6 @@ export default function VenueSection() {
               <path d="M7 17L17 7M17 7H7M17 7v10" />
             </svg>
           </a>
-        </motion.div>
-
-        {/* Amrit Bindu Lawn */}
-        <motion.div
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="glass-card"
-          style={{
-            borderRadius: 20,
-            padding: "2.5rem 2rem",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-            gap: 12,
-            opacity: 0.7,
-          }}
-        >
-          <div style={{ color: "var(--rose)", opacity: 0.8 }}><MapPinIcon /></div>
-          <h3 style={{
-            fontFamily: "var(--font-lora), serif",
-            fontSize: "1.5rem",
-            fontWeight: 600,
-            color: "var(--brown)",
-          }}>
-            Amrit Bindu Lawn
-          </h3>
-          <p style={{
-            fontFamily: "var(--font-poppins), sans-serif",
-            fontSize: "0.85rem",
-            color: "var(--brown)",
-            opacity: 0.65,
-            lineHeight: 1.7,
-          }}>
-            Bhandari Farms &amp; Resort
-          </p>
-          <span style={{
-            fontFamily: "var(--font-poppins), sans-serif",
-            fontSize: "0.7rem",
-            letterSpacing: 2,
-            textTransform: "uppercase",
-            color: "var(--lavender)",
-            fontWeight: 500,
-          }}>
-            28th–29th December 2026
-          </span>
         </motion.div>
       </div>
     </section>

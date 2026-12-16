@@ -21,8 +21,8 @@ export default function VenueSectionSimple() {
         <h3 style={{ fontFamily: "var(--font-lora), serif", color: "#7A1F2B", fontSize: "clamp(1.35rem, 5vw, 1.8rem)" }}>
           Bhandari Farms &amp; Resort
         </h3>
-        <p style={{ marginTop: 12, color: "#6B3F2A", opacity: 0.68, fontSize: 13 }}>Wedding Venue</p>
-        <p style={{ marginTop: 8, color: "#7A1F2B", fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" }}>28th–29th December 2026</p>
+        <p style={{ marginTop: 12, color: "#6B3F2A", opacity: 0.68, fontSize: 13 }}>The Grand Onex &middot; Reception Venue</p>
+        <p style={{ marginTop: 8, color: "#7A1F2B", fontSize: 11, letterSpacing: 1.5, textTransform: "uppercase" }}>29th December 2026</p>
         <a
           href="https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6"
           target="_blank"

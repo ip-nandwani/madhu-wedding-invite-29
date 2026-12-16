@@ -3,13 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const EVENTS = [
-  "Haldi Ceremony",
-  "Satsang",
-  "Ring Ceremony / Party",
-  "Wedding Ceremony",
-  "Reception",
-] as const;
+const EVENTS = ["Reception"] as const;
 
 const DIET_OPTIONS = ["Veg", "Jain", "No Preference"] as const;
 

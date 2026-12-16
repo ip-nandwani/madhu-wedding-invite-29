@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 const EnvelopePreloader = dynamic(() => import("@/components/EnvelopePreloader"), { ssr: false });
 const HeroSection = dynamic(() => import("@/components/HeroSection"), { ssr: false });
 const EventsTimeline = dynamic(() => import("@/components/EventsTimeline"), { ssr: false });
-const VenueSection = dynamic(() => import("@/components/VenueSectionSimple"), { ssr: false });
 const RSVPSection = dynamic(() => import("@/components/RSVPSectionSimple"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
 const FloatingPetals = dynamic(() => import("@/components/FloatingPetals"), { ssr: false });
@@ -30,7 +29,7 @@ function DepthSection({
   return (
     <div className="screen-section depth-section">
       {children}
-      {showScrollCue && index < 4 && nextHref && <ScrollCue href={nextHref} onNavigate={onNavigate} />}
+      {showScrollCue && index < 3 && nextHref && <ScrollCue href={nextHref} onNavigate={onNavigate} />}
     </div>
   );
 }
@@ -316,25 +315,19 @@ export default function Home() {
               </section>
             </DepthSection>
 
-            <DepthSection index={1} nextHref="#venues" showScrollCue={canScrollMore} onNavigate={handleNavigate}>
+            <DepthSection index={1} nextHref="#rsvp" showScrollCue={canScrollMore} onNavigate={handleNavigate}>
               <section id="events">
                 <EventsTimeline />
               </section>
             </DepthSection>
 
-            <DepthSection index={2} nextHref="#rsvp" showScrollCue={canScrollMore} onNavigate={handleNavigate}>
-              <section id="venues">
-                <VenueSection />
-              </section>
-            </DepthSection>
-
-            <DepthSection index={3} nextHref="#footer" showScrollCue={canScrollMore} onNavigate={handleNavigate}>
+            <DepthSection index={2} nextHref="#footer" showScrollCue={canScrollMore} onNavigate={handleNavigate}>
               <section id="rsvp">
                 <RSVPSection />
               </section>
             </DepthSection>
 
-            <DepthSection index={4} showScrollCue={false}>
+            <DepthSection index={3} showScrollCue={false}>
               <section id="footer">
                 <Footer />
               </section>
