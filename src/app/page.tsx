@@ -97,205 +97,160 @@ export default function Home() {
   const [showContent, setShowContent] = useState(false);
   const [canScrollMore, setCanScrollMore] = useState(true);
   const scrollContainerRef = useRef<HTMLElement | null>(null);
-  const programmaticTargetRef = useRef<number | null>(null);
-  const programmaticTimeoutRef = useRef<number | null>(null);
+  const touchClampActiveRef = useRef(false);
 
-  const scrollToOffset = useCallback((targetTop: number) => {
+  const handleNavigate = useCallback((href: string) => {
     const el = scrollContainerRef.current;
-    if (!el) return;
-
-    const clampedTop = Math.max(0, Math.min(targetTop, el.scrollHeight - el.clientHeight));
-    if (Math.abs(el.scrollTop - clampedTop) <= 2) return;
-
-    programmaticTargetRef.current = clampedTop;
-    if (programmaticTimeoutRef.current !== null) {
-      window.clearTimeout(programmaticTimeoutRef.current);
-    }
-    programmaticTimeoutRef.current = window.setTimeout(() => {
-      programmaticTargetRef.current = null;
-      programmaticTimeoutRef.current = null;
-    }, 800);
-
-    el.scrollTo({ top: clampedTop, behavior: "smooth" });
+    const target = document.querySelector<HTMLElement>(href);
+    if (!el || !target) return;
+    touchClampActiveRef.current = false;
+    const wrapper = target.closest<HTMLElement>(".screen-section") ?? target;
+    el.scrollTo({ top: wrapper.offsetTop, behavior: "smooth" });
   }, []);
 
-  const handleNavigate = useCallback(
-    (href: string) => {
-      const target = document.querySelector<HTMLElement>(href);
-      if (!target) return;
-      const wrapper = target.closest<HTMLElement>(".screen-section") ?? target;
-      scrollToOffset(wrapper.offsetTop);
-    },
-    [scrollToOffset]
-  );
-
   useEffect(() => {
-    document.documentElement.style.overflowY = showContent ? "auto" : "hidden";
-    document.body.style.overflowY = showContent ? "visible" : "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
 
     return () => {
-      document.documentElement.style.overflowY = "";
-      document.body.style.overflowY = "";
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
-  }, [showContent]);
+  }, []);
 
   useEffect(() => {
     if (!showContent) return;
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    let lastScrollTop = el.scrollTop;
-    let gestureStartTop = el.scrollTop;
-    let direction: "down" | "up" = "down";
-    let isTouching = false;
-    let wheelActive = false;
-    let wheelTimer: number | null = null;
-    let snapTimer: number | null = null;
+    let touchAnchorIndex = 0;
+    let wheelAcc = 0;
+    let lastWheelAt = 0;
+    let lastStepAt = 0;
+    let prevAbsDelta = 0;
+
+    const getSections = () =>
+      Array.from(el.querySelectorAll<HTMLElement>(":scope > .screen-section"));
+
+    const getCurrentIndex = () => {
+      const viewHeight = el.clientHeight || 1;
+      return Math.round(el.scrollTop / viewHeight);
+    };
 
     const updateScrollCue = () => {
       const remaining = el.scrollHeight - el.scrollTop - el.clientHeight;
       setCanScrollMore(remaining > 4);
     };
 
-    const snapIfCrossingBoundary = () => {
-      if (isTouching || programmaticTargetRef.current !== null) return;
-
-      const top = el.scrollTop;
-      const viewHeight = el.clientHeight;
-      const bottom = top + viewHeight;
-
-      if (top <= 2 || el.scrollHeight - bottom <= 2) return;
-
-      const sections = Array.from(el.querySelectorAll<HTMLElement>(":scope > .screen-section"));
-      const currentIndex = sections.findIndex(
-        (section) => top >= section.offsetTop && top < section.offsetTop + section.offsetHeight
-      );
-      if (currentIndex === -1 || currentIndex >= sections.length - 1) return;
-
-      const currentSection = sections[currentIndex];
-      const nextSection = sections[currentIndex + 1];
-      const boundary = currentSection.offsetTop + currentSection.offsetHeight;
-
-      // Completely inside currentSection -> do not snap while scrolling through a multi-screen section
-      if (bottom <= boundary + 2) return;
-
-      const aRestTop = Math.max(currentSection.offsetTop, boundary - viewHeight);
-      const visibleNext = bottom - boundary;
-      const visibleCurrent = boundary - top;
-      const threshold = 24;
-
-      if (direction === "down") {
-        const hadCompletedCurrent = gestureStartTop >= aRestTop - 8;
-        if (hadCompletedCurrent && visibleNext >= threshold) {
-          scrollToOffset(nextSection.offsetTop);
-        } else {
-          scrollToOffset(aRestTop);
-        }
-      } else {
-        const wasAtTopOfNext = gestureStartTop <= nextSection.offsetTop + 8;
-        if (wasAtTopOfNext && visibleCurrent >= threshold) {
-          scrollToOffset(aRestTop);
-        } else {
-          scrollToOffset(nextSection.offsetTop);
-        }
-      }
-    };
-
-    const scheduleSnap = () => {
-      if (snapTimer !== null) {
-        window.clearTimeout(snapTimer);
-      }
-      snapTimer = window.setTimeout(() => {
-        snapTimer = null;
-        snapIfCrossingBoundary();
-      }, 140);
-    };
-
     const handleScroll = () => {
-      const currentTop = el.scrollTop;
-      if (Math.abs(currentTop - lastScrollTop) > 0.5) {
-        direction = currentTop >= lastScrollTop ? "down" : "up";
-        if (!isTouching && !wheelActive && snapTimer === null && programmaticTargetRef.current === null) {
-          gestureStartTop = lastScrollTop;
+      if (touchClampActiveRef.current) {
+        const viewHeight = el.clientHeight || 1;
+        const maxIndex = Math.max(0, getSections().length - 1);
+        const minTop = Math.max(0, touchAnchorIndex - 1) * viewHeight;
+        const maxTop = Math.min(maxIndex, touchAnchorIndex + 1) * viewHeight;
+
+        if (el.scrollTop > maxTop + 1) {
+          el.scrollTop = maxTop;
+        } else if (el.scrollTop < minTop - 1) {
+          el.scrollTop = minTop;
         }
-        lastScrollTop = currentTop;
       }
 
       updateScrollCue();
+    };
 
-      if (programmaticTargetRef.current !== null) {
-        if (Math.abs(currentTop - programmaticTargetRef.current) <= 2) {
-          programmaticTargetRef.current = null;
-          gestureStartTop = currentTop;
-          if (programmaticTimeoutRef.current !== null) {
-            window.clearTimeout(programmaticTimeoutRef.current);
-            programmaticTimeoutRef.current = null;
-          }
-        }
+    const handleTouchStart = (event: TouchEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-rsvp-modal="true"]')) {
+        touchClampActiveRef.current = false;
+        return;
+      }
+      touchAnchorIndex = getCurrentIndex();
+      touchClampActiveRef.current = true;
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-rsvp-modal="true"]')) return;
+      if (Math.abs(event.deltaY) < 1) return;
+
+      event.preventDefault();
+      touchClampActiveRef.current = false;
+
+      const now = performance.now();
+      const absDelta = Math.abs(event.deltaY);
+      const sinceLastWheel = now - lastWheelAt;
+      const sinceLastStep = now - lastStepAt;
+      lastWheelAt = now;
+
+      if (sinceLastWheel > 120) {
+        wheelAcc = 0;
+      }
+
+      if (sinceLastStep < 480) {
+        prevAbsDelta = absDelta;
         return;
       }
 
-      scheduleSnap();
-    };
+      // Ignore decaying trackpad inertia tail from the previous flick
+      if (sinceLastWheel < 90 && absDelta <= 18 && absDelta <= prevAbsDelta + 2) {
+        prevAbsDelta = absDelta;
+        return;
+      }
 
-    const cancelProgrammaticOnUserInput = () => {
-      programmaticTargetRef.current = null;
-      if (programmaticTimeoutRef.current !== null) {
-        window.clearTimeout(programmaticTimeoutRef.current);
-        programmaticTimeoutRef.current = null;
+      prevAbsDelta = absDelta;
+      wheelAcc += event.deltaY;
+
+      if (Math.abs(wheelAcc) >= 24) {
+        const dir = wheelAcc > 0 ? 1 : -1;
+        wheelAcc = 0;
+        const sections = getSections();
+        const currentIndex = getCurrentIndex();
+        const nextIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + dir));
+        if (nextIndex !== currentIndex) {
+          lastStepAt = now;
+          el.scrollTo({ top: sections[nextIndex].offsetTop, behavior: "smooth" });
+        }
       }
     };
 
-    const handleWheel = () => {
-      cancelProgrammaticOnUserInput();
-      if (!wheelActive) {
-        gestureStartTop = el.scrollTop;
-        wheelActive = true;
-      }
-      if (wheelTimer !== null) {
-        window.clearTimeout(wheelTimer);
-      }
-      wheelTimer = window.setTimeout(() => {
-        wheelActive = false;
-        wheelTimer = null;
-      }, 250);
-    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
 
-    const handleTouchStart = () => {
-      isTouching = true;
-      gestureStartTop = el.scrollTop;
-      cancelProgrammaticOnUserInput();
-      if (snapTimer !== null) {
-        window.clearTimeout(snapTimer);
-        snapTimer = null;
+      let dir = 0;
+      if (event.key === "ArrowDown" || event.key === "PageDown" || (event.key === " " && !event.shiftKey)) {
+        dir = 1;
+      } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+        dir = -1;
       }
-    };
+      if (dir === 0) return;
 
-    const handleTouchEnd = () => {
-      isTouching = false;
-      scheduleSnap();
+      event.preventDefault();
+      touchClampActiveRef.current = false;
+      const sections = getSections();
+      const currentIndex = getCurrentIndex();
+      const nextIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + dir));
+      if (nextIndex !== currentIndex) {
+        el.scrollTo({ top: sections[nextIndex].offsetTop, behavior: "smooth" });
+      }
     };
 
     updateScrollCue();
     el.addEventListener("scroll", handleScroll, { passive: true });
-    el.addEventListener("wheel", handleWheel, { passive: true });
     el.addEventListener("touchstart", handleTouchStart, { passive: true });
-    el.addEventListener("touchend", handleTouchEnd, { passive: true });
-    el.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("resize", updateScrollCue);
 
     return () => {
-      if (snapTimer !== null) window.clearTimeout(snapTimer);
-      if (wheelTimer !== null) window.clearTimeout(wheelTimer);
-      if (programmaticTimeoutRef.current !== null) window.clearTimeout(programmaticTimeoutRef.current);
       el.removeEventListener("scroll", handleScroll);
-      el.removeEventListener("wheel", handleWheel);
       el.removeEventListener("touchstart", handleTouchStart);
-      el.removeEventListener("touchend", handleTouchEnd);
-      el.removeEventListener("touchcancel", handleTouchEnd);
+      el.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("resize", updateScrollCue);
     };
-  }, [showContent, scrollToOffset]);
+  }, [showContent]);
 
   return (
     <>

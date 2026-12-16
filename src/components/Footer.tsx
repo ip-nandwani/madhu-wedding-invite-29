@@ -6,8 +6,7 @@ export default function Footer() {
   return (
     <footer
       style={{
-        minHeight: "100svh",
-        height: "100svh",
+        minHeight: "100dvh",
         background: "var(--ivory)",
         padding: "clamp(24px, 5svh, 48px) 20px",
         display: "flex",

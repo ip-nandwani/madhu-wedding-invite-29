@@ -239,7 +239,7 @@ export default function EventsTimeline() {
   return (
     <section
       style={{
-        minHeight: "100svh",
+        minHeight: "100dvh",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",

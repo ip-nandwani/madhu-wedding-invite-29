@@ -18,7 +18,7 @@ export default function RSVPSectionSimple() {
     <section
       className="watercolor-bg"
       style={{
-        minHeight: "100svh",
+        minHeight: "100dvh",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -130,6 +130,7 @@ export default function RSVPSectionSimple() {
       <AnimatePresence>
         {formOpen && (
           <motion.div
+            data-rsvp-modal="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

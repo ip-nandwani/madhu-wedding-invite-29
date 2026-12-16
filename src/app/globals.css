@@ -39,17 +39,16 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  overflow-y: auto;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   background: var(--ivory);
   color: var(--brown);
   font-family: var(--font-poppins), sans-serif;
-  min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: visible;
+  height: 100%;
+  overflow: hidden;
 }
 
 html,
@@ -157,8 +156,9 @@ body::-webkit-scrollbar {
   height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
   overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -170,6 +170,9 @@ body::-webkit-scrollbar {
   position: relative;
   width: 100%;
   min-height: 100svh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   overflow-x: clip;
 }
 
@@ -177,6 +180,7 @@ body::-webkit-scrollbar {
 .screen-section > footer {
   width: 100%;
   min-height: 100svh;
+  min-height: 100dvh;
 }
 
 @media (prefers-reduced-motion: reduce) {
