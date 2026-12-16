@@ -134,7 +134,7 @@ export default function Home() {
 
     const getCurrentIndex = () => {
       const viewHeight = el.clientHeight || 1;
-      return Math.round(el.scrollTop / viewHeight);
+      return Math.floor(el.scrollTop / viewHeight);
     };
 
     const updateScrollCue = () => {
