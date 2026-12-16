@@ -17,6 +17,14 @@ const ReceptionIcon = () => (
   </svg>
 );
 
+const WeddingIcon = () => (
+  <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#C5A55A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M13 12v14M27 12v14M13 12h14" />
+    <path d="M13 12Q20 4 27 12" />
+    <circle cx="20" cy="20" r="2" fill="#C5A55A" />
+  </svg>
+);
+
 type EventData = {
   time: string;
   name: string;
@@ -39,6 +47,14 @@ const DAYS: DayData[] = [
     date: "Tuesday, 29th December 2026",
     city: "Bhandari Farms & Resort",
     events: [
+      {
+        time: "2:00 PM",
+        name: "Mangal Phere - Wedding Ceremony",
+        description: "With sacred traditions and divine blessings, two souls unite for a lifetime of love",
+        venue: "Bhandari Farms & Resort",
+        directionsUrl: "https://maps.app.goo.gl/DrUDgMZxAEhxD5ZR6",
+        icon: <WeddingIcon />,
+      },
       {
         time: "8:30 PM onwards",
         name: "Sneh Milan - The Grand Reception",
